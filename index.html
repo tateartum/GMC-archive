@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Glenn miller cafe video archive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Glenn Miller Cafe Video Archive</h1>
+
+    <div id="filterInfo"></div>
+    <button id="backBtn" onclick="showAllConcerts()" style="display:none;">← Show All Concerts</button>
+
+    <div id="musicianLinks">
+    <a href="#" onclick="filterByMusician('Adam Forkelid'); return false;">Adam Forkelid</a>
+    <a href="#" onclick="filterByMusician('Andreas Hellkvist'); return false;">Andreas Hellkvist</a>
+    <a href="#" onclick="filterByMusician('Bengt Stark'); return false;">Bengt Stark</a>
+    <a href="#" onclick="filterByMusician('Daniel Fredriksson'); return false;">Daniel Fredriksson</a>
+    <a href="#" onclick="filterByMusician('Erik Söderlind'); return false;">Erik Söderlind</a>
+    <a href="#" onclick="filterByMusician('Freddie Redd'); return false;">Freddie Redd</a>
+    <a href="#" onclick="filterByMusician('Fredrik Ljungkvist'); return false;">Fredrik Ljungkvist</a>
+    <a href="#" onclick="filterByMusician('Hans Backenroth'); return false;">Hans Backenroth</a>
+    <a href="#" onclick="filterByMusician('Håkan Broström'); return false;">Håkan Broström</a>
+    <a href="#" onclick="filterByMusician('Jerry Bergonzi'); return false;">Jerry Bergonzi</a>
+    <a href="#" onclick="filterByMusician('Joakim Milder'); return false;">Joakim Milder</a>
+    <a href="#" onclick="filterByMusician('Johan Leijonhufvud'); return false;">Johan Leijonhufvud</a>
+    <a href="#" onclick="filterByMusician('Jojo Djeridi'); return false;">Jojo Djeridi</a>
+    <a href="#" onclick="filterByMusician('Jonas Kullhammar'); return false;">Jonas Kullhammar</a>
+    <a href="#" onclick="filterByMusician('Jonas Östholm'); return false;">Jonas Östholm</a>
+    <a href="#" onclick="filterByMusician('Jon Fält'); return false;">Jon Fält</a>
+    <a href="#" onclick="filterByMusician('Karl Olandersson'); return false;">Karl Olandersson</a>
+    <a href="#" onclick="filterByMusician('Konrad Agnas'); return false;">Konrad Agnas</a>
+    <a href="#" onclick="filterByMusician('Martin Sjöstedt'); return false;">Martin Sjöstedt</a>
+    <a href="#" onclick="filterByMusician('Max Schultz'); return false;">Max Schultz</a>
+    <a href="#" onclick="filterByMusician('Pär-Ola Landin'); return false;">Pär-Ola Landin</a>
+    <a href="#" onclick="filterByMusician('Peter Asplund'); return false;">Peter Asplund</a>
+    <a href="#" onclick="filterByMusician('Per Texas Johansson'); return false;">Per Texas Johansson</a>
+    <a href="#" onclick="filterByMusician('Peter Danemo'); return false;">Peter Danemo</a>
+    <a href="#" onclick="filterByMusician('Sunny Murray'); return false;">Sunny Murray</a>
+    </div>
+
+    <table border="1" id="concertTable">
+        <tr>
+            <th>Date</th>
+            <th>Musicians</th>
+            <th>Videos</th>
+        </tr>
+    </table>
+
+    <script>
+        const concerts = [
+            { 
+                date: "2000-03-28", 
+                musicians: "Bengt Frippe Nordström ts, Sunny Murray dr", 
+                videos: ["https://www.youtube.com/watch?v=AUHQ2cETi9s"], 
+            },
+            { 
+                date: "2000-09-24", 
+                musicians: "Noah Howard as, Bobby Few p, Ulf Åkerhielm b, Gilbert Matthews dr",
+                videos: ["https://www.youtube.com/watch?v=7N2A1g2du1o"],
+            },
+            { 
+                date: "2001-09-04", 
+                musicians: "Jonas Kullhammar ts, Peter Janson b, Paal Nilssen-Love dr", 
+                videos:["https://www.youtube.com/watch?v=36hYo8o-JWw"], 
+            },
+            { 
+                date: "2002-04-15", 
+                musicians: "Jemeel Moondoc as, William Parker b, Hamid Drake dr", 
+                videos:["https://www.youtube.com/watch?v=3UhMHdRB9mI"], 
+            },
+            { 
+                date: "2002-11-11", 
+                musicians: "Martin Küchen ts, Sirone b, Mark Sanders dr", 
+                videos:["https://www.youtube.com/watch?v=4VLJDGp_Dlo"],
+            },
+            { 
+                date: "2002-11-30", 
+                musicians: "Hamid Drake ts, Assif Tsahar dr", 
+                videos:["https://www.youtube.com/watch?v=NA9vIfHhlGQ"],
+            },
+            { 
+                date: "2004-01-19", 
+                musicians: "John Lindblom g, Fredrik Ljungkvist ts, Magnus Broo tp, Johan Berthling b, Kjell Nordeson dr", 
+                videos:["https://www.youtube.com/watch?v=WjXFQNaRutg"], 
+            },
+            { 
+                date: "2004-05-27", 
+                musicians: "Martin Küchen ts, Tomas Hallosten tp, Benjamin Quigley b, Kjell Nordeson dr", 
+                videos:["https://www.youtube.com/watch?v=AmgEkGhztCU"],
+            },
+            { 
+                date: "2004-06-14", 
+                musicians: "Surd Quartet, David Stackenäs g, Fredrik Nordström ts, Filip Augustsson b, Thomas Strönen dr", 
+                videos:["https://www.youtube.com/watch?v=TW2ZB_vKzJQ"],
+            },
+            { 
+                date: "2004-08-25", 
+                musicians: "Lars-Göran Ulander as, Palle Danielsson b, Paal Nilssen-Love dr", 
+                videos:["https://www.youtube.com/watch?v=qvE2HLjlwDg&t=7s"], 
+            },
+            { 
+                date: "2006-05-31", 
+                musicians: "Cenneth Jönsson ss, Joakim Milder ts, Christian Spering b, Peter Danemo dr", 
+                videos:["https://www.youtube.com/watch?v=4T96SMB5hsI"], 
+            },
+            { 
+                date: "2006-02-12", 
+                musicians: "Charles Gayle as, Gerald Benson b, Michael Wimberly dr", 
+                videos:["https://www.youtube.com/watch?v=Ld4Nrjh9Sek"], 
+            },
+            { 
+                date: "2006-12", 
+                musicians: "Magnus Lindgren ts, Robert Ikiz dr", 
+                videos:["https://www.youtube.com/watch?v=UQtdb7KQEqo"], 
+            },
+            { 
+                date: "2007-01-23", 
+                musicians: "Cenneth Jönsson ss, Joakim Milder ts, Christian Spering b, Peter Danemo dr", 
+                videos:["https://www.youtube.com/watch?v=iDEbUSZEG5U",
+                        "https://www.youtube.com/watch?v=EO2663eCads",
+                        "https://www.youtube.com/watch?v=30_SvDCXg7g"
+                ], 
+            },
+            { 
+                date: "2007-05-26", 
+                musicians: "Max Schultz Band, Max Schultz g, Joakim Milder ts, Christian Spering b, Magnus Gran dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=zuzs-rSfNLM",
+                    "https://www.youtube.com/watch?v=nTiUqBjVjPI",
+                    "https://www.youtube.com/watch?v=Ej0Ah6AnhHE",
+                    "https://www.youtube.com/watch?v=4T96SMB5hsI",
+                    "https://www.youtube.com/watch?v=cY1BJPv8WUI"
+                ], 
+            },
+            { 
+                date: "2007-11-27", 
+                musicians: "Max Schultz Band, Max Schultz g, Joakim Milder ts, Christian Spering b, Magnus Gran dr", 
+                videos:["https://www.youtube.com/watch?v=7v3aPtRfFnU"], 
+            },
+            { 
+                date: "2007-08-14", 
+                musicians: "Gyldene Trion, Jonas Kullhammar ts, Torbjörn Zetterberg b, Daniel Fredriksson dr", 
+                videos:["https://www.youtube.com/watch?v=7RMnnJEwUbc"], 
+            },
+            { 
+                date: "2007-11", 
+                musicians: "Mathias Landeus p, Kristian Lind b, Fredrik Rundqvist dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=kqBm70l_9mo",
+                    "https://www.youtube.com/watch?v=fMLKInQOfwg",
+                    "https://www.youtube.com/watch?v=wYzKT_5TcbM",
+                    "https://www.youtube.com/watch?v=3z353qAuWrs"
+                ], 
+            },
+            { 
+                date: "2007-11", 
+                musicians: "Magnus Nyström Trio", 
+                videos:["https://www.youtube.com/watch?v=QVL-9N_T9yg"], 
+            },
+            { 
+                date: "2007", 
+                musicians: "Krokodil, Klas Gullbrand g, Palle Sollinger b, Andreas Kleerup dr", 
+                videos:["https://www.youtube.com/watch?v=3_Q9R89sQaI"], 
+            },
+            { 
+                date: "2008-01", 
+                musicians: "Lars Jansson p, Gunnar Lindgren ts, Lars Urban Helje b, Paul Svanberg dr", 
+                videos:["https://www.youtube.com/watch?v=_g_VJGWMpuA"], 
+            },
+            { 
+                date: "2008-06-07", 
+                musicians: "Dan Tillberg ts, Claes von Heijne p, Henrik Norman b, Stefan Palmfjord dr", 
+                videos:["https://www.youtube.com/watch?v=dKsTdQKIdb0"], 
+            },
+            { 
+                date: "2008-06-25", 
+                musicians: "Bobinga, Niklas Barnö tp, Magnus Dölerud ts, Erik Lindeborg p, Kristian Lind b, Frerik Norén dr", 
+                videos:["https://www.youtube.com/watch?v=GJYzSCZUSsQ"], 
+            },
+            { 
+                date: "2008-07-04", 
+                musicians: "Anders Gahnold as, Erik Ojala b, Johan Stålgren dr", 
+                videos:["https://www.youtube.com/watch?v=TuL-E97AWpk"], 
+            },
+            { 
+                date: "2008-11-22", 
+                musicians: "Lekverk, Adam Forkelid p, Putte Johander b, Jon Fält dr", 
+                videos:["https://www.youtube.com/watch?v=vmnCGrV7kRA"], 
+            },
+            { 
+                date: "2008-11-24", 
+                musicians: "Lekverk, Adam Forkelid p, Putte Johander b, Jon Fält dr", 
+                videos:["https://www.youtube.com/watch?v=HP9jxIZ7oTc"],
+            },
+            { 
+                date: "2008-12-16", 
+                musicians: "Bernt Rosengren ts, Jacob Fischer g, Hans Backenroth b, Roger Johansen dr", 
+                videos:["https://www.youtube.com/watch?v=-_V3Eu-F8Gk"],
+            },
+            { 
+                date: "2008", 
+                musicians: "Johan Arrias, Rasmus Borg, Patric Thorman, Gustav Nahlin", 
+                videos:["https://www.youtube.com/watch?v=WIFkLYbCYEI"], 
+            },
+            { 
+                date: "2008", 
+                musicians: "The Electrics, Axel Dörner, Sture Ericson, Ingebrigt Håker Flaten b, Raymond Strid dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=2PwIgA79XGw",
+                    "https://www.youtube.com/watch?v=aQWc8SkhFWs",
+                    "https://www.youtube.com/watch?v=YTmpzOEZfys"
+                ], 
+            },
+            { 
+                date: "2008", 
+                musicians: "Steve Dobrogosz p, Anna Christoffersson s", 
+                videos:[
+                    "https://www.youtube.com/watch?v=pnsyy6TpK8I",
+                    "https://www.youtube.com/watch?v=5nw9DyoE0KI"
+                ], 
+            },
+            { 
+                date: "2009-06-22", 
+                musicians: "Erik Söderlind g, Max Schultz g", 
+                videos:[
+                    "https://www.youtube.com/watch?v=Kpg6MBxcWzc",
+                    "https://www.youtube.com/watch?v=0dtbEOT7QfM"
+                ], 
+            },
+            { 
+                date: "2009-11-27", 
+                musicians: "Nils Berg Cinemascope, Nils Berg bcl, Josef Kallerdahl b, Christopher Cantillo dr", 
+                videos:["https://www.youtube.com/watch?v=FPucAkb1T40"], 
+            },
+            { 
+                date: "2009-12-29", 
+                musicians: "The Beeters", 
+                videos:["https://www.youtube.com/watch?v=tb2IYa5q_a4"], 
+            },
+            { 
+                date: "2009", 
+                musicians: "Anders Chico Lindvall g, Johnny Åman b, Peter Johannesson dr", 
+                videos:["https://www.youtube.com/watch?v=MGy81VLNqUk"], 
+            },
+            { 
+                date: "2009", 
+                musicians: "Robert Nordmark ts, Peter Nylander? g, b, Sebastian Voegler? dr", 
+                videos:["https://www.youtube.com/watch?v=UoiPPUp7ma8"], 
+            },
+            { 
+                date: "2009", 
+                musicians: "Bengt Stark dr, Johan Hörlen as, Håkan Broström as, Karl-Martin Almqvist ts, Kenji Rabson b", 
+                videos:["https://www.youtube.com/watch?v=h7L5g9q-bsw"], 
+            },
+            { 
+                date: "2010-01-05", 
+                musicians: "Karl Olandersson tp, Robert Nordmark ts, Daniel Tilling p, Filip Augustsson b, Jojo Djeridi dr", 
+                videos:["https://www.youtube.com/watch?v=vkRJxTfEzyk"], 
+            },
+            { 
+                date: "2010-01-19", 
+                musicians: "Jan Allan tp, Fredrik Lundin ts, Jonas Östholm p, Christian Spering b, Peter Danemo dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=ojai3uRonLw",
+                    "https://www.youtube.com/watch?v=b7nSXhPIGzw",
+                    "https://www.youtube.com/watch?v=YSGLYEFJ5ZI",
+                    "https://www.youtube.com/watch?v=rGG_mmVYQ_g",
+                    "https://www.youtube.com/watch?v=v4v8ku3TDC4",
+                    "https://www.youtube.com/watch?v=OYOKFB9mPVo",
+                    "https://www.youtube.com/watch?v=2xa2xU2O_UM"
+                ], 
+            },
+            { 
+                date: "2010-02-05", 
+                musicians: "Linus Lindblom ts, Fabian Kallerdahl org, Michael Edlund dr", 
+                videos:["https://www.youtube.com/watch?v=K9cF32JXUpI"], 
+            },
+            { 
+                date: "2010-04-12", 
+                musicians: "Trinity Karl Olandersson tp, Andreas Hellkvist org, Jojo Djeridi dr", 
+                videos:["https://www.youtube.com/watch?v=0UN6CqQR550"], 
+            },
+            { 
+                date: "2010-04-22", 
+                musicians: "Håkan Broström as, Pierre Swärd org, b, dr", 
+                videos:["https://www.youtube.com/watch?v=KVKdYBhzjLs"], 
+            },
+            { 
+                date: "2010-05-14", 
+                musicians: "Gustav Lundgren g, Johan Hörlen as, Martin Höper b, Jussi Lehtonen dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=G9N7QZ8Lpew",
+                    "https://www.youtube.com/watch?v=nwmZxwJ0hKk"
+                ], 
+            },
+            { 
+                date: "2010-05-31", 
+                musicians: "Karl-Martin Almqvist ts, Christian Spering b, Bengt Stark dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=OTEBU4LLx1A",
+                    "https://www.youtube.com/watch?v=nZ7QYWnrAsg"
+                ], 
+            },
+            { 
+                date: "2010-08-17", 
+                musicians: "Jojo Djeridi dr, Karl Olandersson tp, Robert Nordmark ts, Daniel Tilling p, Filip Augustsson b", 
+                videos:["https://www.youtube.com/watch?v=k4HweJ49fJo"], 
+            },
+            { 
+                date: "2010-10-17", 
+                musicians: "Lekverk, Adam Forkelid p, Putte Johander b, Jon Fält dr", 
+                videos:["https://www.youtube.com/watch?v=ZEnu9Kk_fVY"], 
+            },
+            { 
+                date: "2010-10-18", 
+                musicians: "Lekverk, Adam Forkelid p, Putte Johander b, Jon Fält dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=7m3CfIS00vw",
+                    "https://www.youtube.com/watch?v=D4xxmXw7oqE"
+                ], 
+            },
+            { 
+                date: "2010", 
+                musicians: "Hot four east", 
+                videos:[
+                    "https://www.youtube.com/watch?v=iEaHKSBFAuI",
+                    "https://www.youtube.com/watch?v=W8TM1bv0sQk",
+                    "https://www.youtube.com/watch?v=B-eeoeJsPjI"
+                ], 
+            },
+            { 
+                date: "2010", 
+                musicians: "Jerry Haglund, Ben Somers, Andreas Tengblad, Nisse Hallberg", 
+                videos:["https://www.youtube.com/watch?v=i84wCJH17M0"], 
+            },
+            { 
+                date: "2010", 
+                musicians: "Martin Sjöstedt p, Karl-Martin Almqvist ts, Axel Schlosser tp, Daniel Franck b, Johan Löfcrantz Ramsay dr", 
+                videos:["https://www.youtube.com/watch?v=eMTfbulx51o"], 
+            },
+            { 
+                date: "2010", 
+                musicians: "Max Schultz g, Johan Leijonhufvud g, Christian Spering b, Peter Danemo dr", 
+                videos:["https://www.youtube.com/watch?v=PxJeP-zE5-U"], 
+            },
+            { 
+                date: "2010", 
+                musicians: "Yun Kan 9 Fredrik Ljungkvist cl, m.f.", 
+                videos:["https://www.youtube.com/watch?v=UE2r72IN33U"], 
+            },
+            { 
+                date: "2010", 
+                musicians: "Nikolaj Bentzon p, Daniel Franck b, Daniel Fredriksson dr", 
+                videos:["https://www.youtube.com/watch?v=lTkzfudR3EU"], 
+            },
+            { 
+                date: "2010", 
+                musicians: "Peter Asplund tp, Joakim Milder ts, p, Hans Andersson b, Johan Löfcrantz Ramsay dr", 
+                videos:["https://www.youtube.com/watch?v=Mst4eLJt_Vg"], 
+            },
+            { 
+                date: "2011-01-24", 
+                musicians: "Nils Janson tp, Kristian Brink ts, Tuomas J. Turunen p, Viktor Nyberg b, Staffan Ålander dr", 
+                videos:["https://www.youtube.com/watch?v=MrPph_z6OTw"], 
+            },
+            { 
+                date: "2011-03-30", 
+                musicians: "Peter Almqvist g, Hans Backenroth b, Paul Svanberg dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=DWCfvy6K33E",
+                    "https://www.youtube.com/watch?v=uh_oaR0gWXQ",
+                    "https://www.youtube.com/watch?v=hpdQrFHPjUs"
+                ], 
+            },
+            { 
+                date: "2011-04", 
+                musicians: "Fredrik Ljungkvist ts, Peder Waern b, Christopher Cantillo dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=0UVeVVg0yXE",
+                    "https://www.youtube.com/watch?v=kzMxwRwfSJQ"
+                ], 
+            },
+            { 
+                date: "2011-06-01", 
+                musicians: "Karl Martin Almqvist ts, Magnus Wiklund trb, Christian Spering b, Bengt Stark dr", 
+                videos:["https://www.youtube.com/watch?v=98ihNXsuguI"], 
+            },
+            { 
+                date: "2011-07", 
+                musicians: "Kasper Agnas g, Thomas Caudery tp, Johan Christoffersson as, Linus Lindblom ts, Johan Graden p, Petter Olofsson b, Konrad Agnas dr", 
+                videos:["https://www.youtube.com/watch?v=pUPN4KHDAfI"], 
+            },
+            { 
+                date: "2011-09-06", 
+                musicians: "ALQ Anna Lundqvist s, m.f.", 
+                videos:["https://www.youtube.com/watch?v=-AHUe4m5hk0"], 
+            },
+            { 
+                date: "2011-09", 
+                musicians: "Johan Zetterlind tp, Homero Alvarez g, Kristian Lind b, Micke Nilsson dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=7IezLvjI8K8",
+                    "https://www.youtube.com/watch?v=ibadt8V6Zzw",
+                    "https://www.youtube.com/watch?v=ChYNhk64E7M"
+                ], 
+            },
+            { 
+                date: "2011-10", 
+                musicians: "Johan Graden p, Niklas Fernqvist b, Konrad Agnas dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=cyBugK4YrJI",
+                    "https://www.youtube.com/watch?v=L9q-Ov4rkaU"
+                ], 
+            },
+            { 
+                date: "2011-12-02", 
+                musicians: "Andreas Hellkvist org, Peter Almqvist g, Paul Svanberg dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=sd3wp5aGZnw",
+                    "https://www.youtube.com/watch?v=72rAZfviCio",
+                    "https://www.youtube.com/watch?v=QUdgW41zXkQ"
+                ], 
+            },
+            { 
+                date: "2011-12-28", 
+                musicians: "The Beeters", 
+                videos:["https://www.youtube.com/watch?v=2wWY_KZu-sk"], 
+            },
+            { 
+                date: "2011", 
+                musicians: "OP3, Daniel Tilling p, Jan Adefelt b, Robert Ikiz dr", 
+                videos:["https://www.youtube.com/watch?v=2Y1l7_-hH5Y"], 
+            },
+            { 
+                date: "2011", 
+                musicians: "Jacam Manrick ts, Gianluca Renzi b, Eric McPherson drj", 
+                videos:["https://www.youtube.com/watch?v=tVq3E8hxTjI"], 
+            },
+            { 
+                date: "2011", 
+                musicians: "Hi Hank!", 
+                videos:["https://www.youtube.com/watch?v=AhM8NRy2HEI"], 
+            },
+            { 
+                date: "2011", 
+                musicians: "OP3, Daniel Tilling p, b, Robert Ikiz dr", 
+                videos:["https://www.youtube.com/watch?v=p-uXe8b9J70"], 
+            },
+            { 
+                date: "2011", 
+                musicians: "Freddie Redd p, Amanda Sedgewick as, Dwayne Clemons tp, Kenji Rabson b, Moussa Fadera dr", 
+                videos:["https://www.youtube.com/watch?v=dgiyVNbZHIg"], 
+            },
+            { 
+                date: "2012-01", 
+                musicians: "Nicklas Barnö tp, Roland keijser, m.f.", 
+                videos:["https://www.youtube.com/watch?v=NZDQbSz9yFU"], 
+            },
+            { 
+                date: "2012-03-10", 
+                musicians: "Pace, Elin Larsson ts, Adam Forkelid p, Pär-Ola Landin b, Christopher Cantillo dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=BKrIjIpFuhQ",
+                    "https://www.youtube.com/watch?v=ljD7dD7Ffok",
+                    "https://www.youtube.com/watch?v=SWbqxjOHfys"
+                ], 
+            },
+            { 
+                date: "2012-06-06", 
+                musicians: "Erik Weissglas g, Svante Henryson b, Morgan Ågren dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=ubgXIWqzL0M",
+                    "https://www.youtube.com/watch?v=h9KX2HReRDo"
+                ], 
+            },
+            { 
+                date: "2012-06-15", 
+                musicians: "Ben van Gelder as, Erik Lindeborg p, Lars Ekman b, Staffan Ålander dr", 
+                videos:["https://www.youtube.com/watch?v=wHI_reKwubw"], 
+            },
+            { 
+                date: "2012-07-27", 
+                musicians: "Magnus Broo tp, Nils Janson tp, Calle Bagge p, Kenji Rabson b, Moussa Fadera dr", 
+                videos:["https://www.youtube.com/watch?v=0u3DXKqJReo"], 
+            },
+            { 
+                date: "2012-09-28", 
+                musicians: "Lisa Bodelius trb, p, b, dr", 
+                videos:["https://www.youtube.com/watch?v=yqHzj732UPo"], 
+            },
+            { 
+                date: "2012-10-01", 
+                musicians: "Paavo", 
+                videos:["https://www.youtube.com/watch?v=WUMEfpsgQbk"], 
+            },
+            { 
+                date: "2012-11-25", 
+                musicians: "Roger Svedberg vib, Klas Toresson? ts, Daniel Tillins? p, Hans Backenroth? b, Bengt Stark dr", 
+                videos:["https://www.youtube.com/watch?v=9S5cBblA8UE"], 
+            },
+            { 
+                date: "2012-12-11", 
+                musicians: "Hans Olding g, Linus Lindblom ts, Pär-Ola Landin b, Chris Montgomery dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=N_i6hwSAR20",
+                    "https://www.youtube.com/watch?v=uE601o9u_uk",
+                    "https://www.youtube.com/watch?v=1EFqKb8qgW4"
+                ], 
+            },
+            { 
+                date: "2012-12-13", 
+                musicians: "Marina Mårtensson s, Tommy Berndtsson p, Patrik Boman b, Chris Montgomery dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=WcXEls8upcs",
+                    "https://www.youtube.com/watch?v=wh4_nO39H60"
+                ], 
+            },
+            { 
+                date: "2012-12-15", 
+                musicians: "Joakim Simonsson p, Pär-Ola Landin b, Daniel Olsson dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=AR9dLyppyrU",
+                    "https://www.youtube.com/watch?v=dtm_iaYik40",
+                    "https://www.youtube.com/watch?v=WJEIBlARhDo"
+                ], 
+            },
+            { 
+                date: "2012-12-29", 
+                musicians: "The Beeters", 
+                videos:["https://www.youtube.com/watch?v=WEYQRD09fSY"], 
+            },
+            { 
+                date: "2012", 
+                musicians: "Jonas Östholm p, Emil Strandberg tp, Pär-Ola Landin b, Christopher Cantillo dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=AtnFl0JTIXM",
+                    "https://www.youtube.com/watch?v=YzYmVvWwa6s",
+                    "https://www.youtube.com/watch?v=P8-A2lNMR38",
+                    "https://www.youtube.com/watch?v=y4RxroBcbzM",
+                    "https://www.youtube.com/watch?v=LeOjHpS89R0"
+                ], 
+            },
+            { 
+                date: "2012", 
+                musicians: "The Nevskij Prospekts", 
+                videos:["https://www.youtube.com/watch?v=CU9SAO3-iww"], 
+            },
+            { 
+                date: "2012", 
+                musicians: "Daniel Marques g, Rodrigo Usaia fl", 
+                videos:["http://youtube.com/watch?v=VQp60H3ogOo"], 
+            },
+            { 
+                date: "2012", 
+                musicians: "Grant Stewart ts, Leo Lindberg p, Kenji Rabson b, dr", 
+                videos:["https://www.youtube.com/watch?v=Im446WHSIww"], 
+            },
+            { 
+                date: "2012",
+                musicians: "Hans Olding g, Ludvig Berghe p, Filip Augustsson b, Chris Montgomery dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=N_i6hwSAR20",
+                    "https://www.youtube.com/watch?v=bOjaq4xOrsI"
+                ], 
+            },
+            { 
+                date: "2012", 
+                musicians: "LSD, Fredrik Lindborg ts, Martin Sjöstedt b, Daniel Fredriksson dr", 
+                videos:["https://www.youtube.com/watch?v=bqfo1S9qXSQ"], 
+            },
+            { 
+                date: "2013-01-31", 
+                musicians: "Indigos Johan Setterlind tp, Homero Alvarez g, Pal Johnson b, Micke Nilsson dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=qSX9bQSAL1o",
+                    "https://www.youtube.com/watch?v=qJb7tFerYcI"
+                ], 
+            },
+            { 
+                date: "2013-03-02", 
+                musicians: "Joel Svensson g, Håkan Broström as, b, dr", 
+                videos:["https://www.youtube.com/watch?v=h9KX2HReRDo"], 
+            },
+            { 
+                date: "2013-03-07", 
+                musicians: "Trinity, Karl Olandersson tp, Andreas Hellkvist org, Jojo Djeridi dr", 
+                videos:["https://www.youtube.com/watch?v=H8uYyY79Tm8"], 
+            },
+            { 
+                date: "2013-03-19", 
+                musicians: "Jerry Bergonzi ts, Carl Winther p, Johnny Åman b, Anders Mogensen dr", 
+                videos:["https://www.youtube.com/watch?v=6IU286HCqko"], 
+            },
+            { 
+                date: "2013-04-29", 
+                musicians: "Carl Winther p, Johnny Åman b, dr", 
+                videos:["https://www.youtube.com/watch?v=WwQqGO2Yb50"], 
+            },
+            { 
+                date: "2013-09-11", 
+                musicians: "Mats Äleklint trb, Alexander Zethson p, Gustaf Hielm b, Martin Jonsson dr", 
+                videos:["https://www.youtube.com/watch?v=he0PxXF_kjE"], 
+            },
+            { 
+                date: "2013-09-12", 
+                musicians: "Torbjörn Ömalm g, Robert Erlandsson b, Bo Söderberg dr", 
+                videos:["https://www.youtube.com/watch?v=Iit_zyJD7Tc"], 
+            },
+            { 
+                date: "2013-11-02", 
+                musicians: "Hanna Elmquist s, Fabian Kallerdahl p, Pär-Ola Landin b, Daniel Fredriksson dr", 
+                videos:["https://www.youtube.com/watch?v=VGUJhncSuXQ"], 
+            },
+            { 
+                date: "2013-11", 
+                musicians: "Linus Lindblom ts, Carl Bagge p, Pär-Ola Landin b, Konrad Agnas dr", 
+                videos:["https://www.youtube.com/watch?v=UL-sEiOQC0c"], 
+            },
+            { 
+                date: "2013", 
+                musicians: "Håkan Broström ss, Carl Winther p, Johnny Åman b, dr", 
+                videos:["https://www.youtube.com/watch?v=ZMiabJJnVuY"], 
+            },
+            { 
+                date: "2013", 
+                musicians: "Bernt Rosengren ts, Fredrik Olsson? g, b, dr", 
+                videos:["https://www.youtube.com/watch?v=r03tZjr4PUE"], 
+            },
+            { 
+                date: "2013", 
+                musicians: "Y-Front, Niklas Barnö tp, Per Texas Johansson ts, Lisa Björänge s, John Holmström p, Viktor Skokic b, Konrad Agnas dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=SpylqjZAoso",
+                    "https://www.youtube.com/watch?v=ee8WXw2GNv0"
+                ], 
+            },
+            { 
+                date: "2014-01-20", 
+                musicians: "Jonas Sjöblom dr, Jonas Knutsson as, Mattias Torell g, Backa Hans Eriksson b", 
+                videos:["https://www.youtube.com/watch?v=OcoEqY6bHMc"], 
+            },
+            { 
+                date: "2014-01-26", 
+                musicians: "LSB XL, Fredrik Ljungkvist ts, Mats Gustafsson ts, Johan Berthling b, Raymond Strid dr", 
+                videos:["https://www.youtube.com/watch?v=B4r90cWvcPw"], 
+            },
+            { 
+                date: "2014-01", 
+                musicians: "Steinar Aadnekvan g, Ivan do Esperito Santo fl, Walter Areia b", 
+                videos:["https://www.youtube.com/watch?v=a0slg_2-bQU"], 
+            },
+            { 
+                date: "2014-02-09", 
+                musicians: "George Garzone ts, Carl Winther p, Johnny Åman b, Anders Mogensen dr", 
+                videos:["https://www.youtube.com/watch?v=yo-Tv_JzmXc"], 
+            },
+            { 
+                date: "2014-02-14", 
+                musicians: "Klas Lindquist ts, Niklas Fernqvist b, Daniel Fredriksson dr", 
+                videos:["https://www.youtube.com/watch?v=fZKUPI47jXU"], 
+            },
+            { 
+                date: "2014-03-19", 
+                musicians: "Les Pickadoles, Thomas Gunillason g, Gustaf Hielm b, Morgan Ågren dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=49xuqp_oji0",
+                    "https://www.youtube.com/watch?v=EboHxx5yPG4",
+                    "https://www.youtube.com/watch?v=uZnTt3TvEvA"
+                ], 
+            },
+            { 
+                date: "2014-05", 
+                musicians: "Klas Nevrin p, Anna Lindal vi, Audrey Chen cel, Per Texas Johansson cl, Vilhelm Bromander b", 
+                videos:[
+                    "https://www.youtube.com/watch?v=hlnnzwYzdiE",
+                    "https://www.youtube.com/watch?v=5FXr6YS9PQw"
+                ], 
+            },
+            { 
+                date: "2014-06-02", 
+                musicians: "Martin Kuchen ss, Christer Bothén bcl, Mattias Ståhl vib, Joe Williamson b, Magnus Vikberg dr", 
+                videos:["https://www.youtube.com/watch?v=pg6naW7SIAU"], 
+            },
+            { 
+                date: "2014-06", 
+                musicians: "Tobias Wiklund tp, Jan Harbeck ts, Magnus Hjorth p, Lasse Morck b, Snorre Kirk dr", 
+                videos:["https://www.youtube.com/watch?v=C4M8AvDwnUE"], 
+            },
+            { 
+                date: "2014-07-30", 
+                musicians: "Klas Toresson ts, Bengan Jonasson b, dr", 
+                videos:["https://www.youtube.com/watch?v=bGmjwknYbeQ"], 
+            },
+            { 
+                date: "2014-08-14", 
+                musicians: "Jonas Östholm p, Mauritz Agnas b, Sebastian Voegler dr", 
+                videos:["https://www.youtube.com/watch?v=1hmnHb8Al6I"], 
+            },
+            { 
+                date: "2014-09-02", 
+                musicians: "Ludvig Berghe p, Tom Eddye b, dr", 
+                videos:["https://www.youtube.com/watch?v=4fHho8xYNkk"], 
+            },
+            { 
+                date: "2014-09", 
+                musicians: "Joel Svensson g, Andreas Hellqvist org, Bengt Stark dr", 
+                videos:["https://www.youtube.com/watch?v=j8XID50dJlk"], 
+            },
+            { 
+                date: "2014-10-05", 
+                musicians: "Urgent Call", 
+                videos:[
+                    "https://www.youtube.com/watch?v=rDBI7KTgWIE",
+                    "https://www.youtube.com/watch?v=GrZNc490mVw",
+                    "https://www.youtube.com/watch?v=luclyioW2t0"
+                ], 
+            },
+            { 
+                date: "2014", 
+                musicians: "nano 3, Klas Toresson cl, Bengan Jonasson b, André Ferrari dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=H5dASWbmiqU",
+                    "https://www.youtube.com/watch?v=fHCMLIi34Mg"
+                ], 
+            },
+            { 
+                date: "2014", 
+                musicians: "Emil Strandberg tp, David Stackenäs? g, Pär-Ola Landin b", 
+                videos:["https://www.youtube.com/watch?v=u6HqQ-kdyMc"], 
+            },
+            { 
+                date: "2014", 
+                musicians: "Joakim Milder ts, Johan Graden p, Pär-Ola Landin b, Konrad Agnas dr", 
+                videos:["https://www.youtube.com/watch?v=I9amd0AN7wY"], 
+            },
+            { 
+                date: "2014", 
+                musicians: "Matilda Mörk s, Gustav Lundgren g, Leo Lindberg p, Kenji Rabson b", 
+                videos:["https://www.youtube.com/watch?v=R0XH5AupsIo"], 
+            },
+            { 
+                date: "2015-01-03", 
+                musicians: "Joel Svensson g, Olli Soikkeli g, Jörgen Smeby b", 
+                videos:[
+                    "https://www.youtube.com/watch?v=z2-lwoqs9_g",
+                    "https://www.youtube.com/watch?v=W-PA_0G2ivU"
+                ], 
+            },
+            { 
+                date: "2015-03-06", 
+                musicians: "Christina von Bulow as, Erik Söderlind g, Daniel Franck b", 
+                videos:["https://www.youtube.com/watch?v=SeCjQO5SXic"], 
+            },
+            { 
+                date: "2015-03-29", 
+                musicians: "Håkan Broström as, Ludvig Berghe p, Tom Eddye Norden b, Karl Henrik Ousbäck dr", 
+                videos:["https://www.youtube.com/watch?v=5cMPqi5_S-Q"], 
+            },
+            { 
+                date: "2015-07-30", 
+                musicians: "Alf Häggkvist p, Filip Augustson b, Krister Häggkvist dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=fqrT2bJhmZA",
+                    "https://www.youtube.com/watch?v=ztuGF7v98kk",
+                    "https://www.youtube.com/watch?v=e7M84rOKzMo",
+                    "https://www.youtube.com/watch?v=MR7ueNK4viA",
+                    "https://www.youtube.com/watch?v=e3XR-NhrETA",
+                    "https://www.youtube.com/watch?v=txiYhWvVq34",
+                    "https://www.youtube.com/watch?v=--gGFdHbUXA",
+                    "https://www.youtube.com/watch?v=dPFlzWf0eeQ",
+                    "https://www.youtube.com/watch?v=S82K05DKGdw"
+                ], 
+            },
+            { 
+                date: "2015-08-30", 
+                musicians: "Daniel Borgegård Älgå ss, Mike Lloyd tp, Jair-Rohm Parker Wells b, James Bradley Jr dr", 
+                videos:["https://www.youtube.com/watch?v=SSJCvGR_s4w"], 
+            },
+            { 
+                date: "2015-09-19", 
+                musicians: "Kristian Brink ts, Ludvig Berghe p, Tom Eddye Norden b, Jojo Djeridi dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=HB1nOylIIUc",
+                    "https://www.youtube.com/watch?v=G3gH-E27iXc",
+                    "https://www.youtube.com/watch?v=8azHZDCIeR0",
+                    "https://www.youtube.com/watch?v=sW-jeV3OJoc"
+                ], 
+            },
+            { 
+                date: "2015-09-27", 
+                musicians: "Anne Liis Poll s, Jaak Sooäär g, Anto Pett p", 
+                videos:["https://www.youtube.com/watch?v=_GR1GJjTII8"], 
+            },
+            { 
+                date: "2015-10-09", 
+                musicians: "Britta Virves p, Håkan Broström ss, Mai Agan b, dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=GnqvpWOcRV4",
+                    "https://www.youtube.com/watch?v=QHYn5PuE2M0",
+                    "https://www.youtube.com/watch?v=GwfW9ewoC7U",
+                    "https://www.youtube.com/watch?v=BdhCBhykXK0"
+                ], 
+            },
+            { 
+                date: "2015-12-02", 
+                musicians: "Robert Nordmark ts, Joel Svensson g, Mats Bystrom p, Per Mathisen b, Peter Bylin dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=q7p6ZL1KrP0",
+                    "https://www.youtube.com/watch?v=mYs6Ok3Aw6A",
+                    "https://www.youtube.com/watch?v=2saDf4S85kM",
+                    "https://www.youtube.com/watch?v=CwYLuKhCXws",
+                    "https://www.youtube.com/watch?v=YUXg5QYYzmQ",
+                    "https://www.youtube.com/watch?v=cPs-m5eUSlA",
+                    "https://www.youtube.com/watch?v=QRJkZccS0bw",
+                    "https://www.youtube.com/watch?v=-C6nChtAMsk",
+                    "https://www.youtube.com/watch?v=A-isbEX2XmY",
+                ], 
+            },
+            { 
+                date: "2015", 
+                musicians: "Klara Keller s, Max Agnas p, Nils Agnas dr",
+                videos:["https://www.youtube.com/watch?v=CTvKZYLoqQ4"], 
+            },
+            { 
+                date: "2015", 
+                musicians: "Flux, Mattias Windemo g, Pär-Ola Landin b, Jon Fält dr", 
+                videos:["https://www.youtube.com/watch?v=l41AkPzSUdI"], 
+            },
+            { 
+                date: "2015", 
+                musicians: "Nelson Faria g, Harri Ihanus g", 
+                videos:["https://www.youtube.com/watch?v=Phxldf3o3n4"], 
+            },
+            { 
+                date: "2015", 
+                musicians: "Peter Asplund tp, p, Hans Andersson b, Johan Löfcrantz Ramsay dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=wVfysB1fA2g",
+                    "https://www.youtube.com/watch?v=4-aHm2JeKs0"
+                ], 
+            },
+            { 
+                date: "2015", 
+                musicians: "Carl Bagge p, Linus Lindblom ts, Niklas Fernqvist b, Per Ekdahl dr", 
+                videos:["https://www.youtube.com/watch?v=6XKrD0VdyZE"], 
+            },
+            { 
+                date: "2015", 
+                musicians: "Leo Lindberg p, Mauritz Agnas b, Sebastian Voegler dr",
+                videos:["https://www.youtube.com/watch?v=QUqgCJfqz_8"], 
+            },
+            { 
+                date: "2016-02-24", 
+                musicians: "Petter Kraft ts, Martin Myhre Olsen ss, Egil Kalman b, Truls Ronning dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=dgzbwKgYRJM",
+                    "https://www.youtube.com/watch?v=bc9tIgcBRbE"
+                ], 
+            },
+            { 
+                date: "2016-04-29", 
+                musicians: "Alberto Pinton bs, Niklas Barnö tp, Torbjörn Zetterberg b, Konrad Agnas dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=ySEwbuiGqGI",
+                    "https://www.youtube.com/watch?v=EbF6pMoXelk",
+                    "https://www.youtube.com/watch?v=FRGHKZw4kEQ",
+                    "https://www.youtube.com/watch?v=f5QvuRn04Xk",
+                    "https://www.youtube.com/watch?v=qKhDH_CF08k",
+                    "https://www.youtube.com/watch?v=lDqSkFbug5c"
+                ], 
+            },
+            { 
+                date: "2016-05-21", 
+                musicians: "Erik Palmberg tp, Daniel Svensson g, Henrik Hallberg g", 
+                videos:["https://www.youtube.com/watch?v=tfkmqKuMml4"], 
+            },
+            { 
+                date: "2016-05-29", 
+                musicians: "Ben Paterson p, Erik Söderlind g, Hans Backenroth b", 
+                videos:["https://www.youtube.com/watch?v=apa8mvB5PKI"], 
+            },
+            { 
+                date: "2016",
+                musicians: "Erik Söderlind g, Carl Bagge p, Niklas Fernqvist b, Chris Montgomery dr", 
+                videos:["https://www.youtube.com/watch?v=clu2V1uIO8E"], 
+            },
+            { 
+                date: "2016",
+                musicians: "Mikael Augustsson bnd, Johan Lindström g, David Nyström p, Martin Höper b, Christopher Cantillo dr, Jon Fält dr", 
+                videos:["https://www.youtube.com/watch?v=f8aq1AA9I4Q"], 
+            },
+            { 
+                date: "2016", 
+                musicians: "B.L. UNIT, Bo Lindenstrand as, Göran Strandberg p, Pär Ola Gadd b, Jojo Djeridi dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=r0XjzaqL3Tw",
+                    "https://www.youtube.com/watch?v=Jyib4OqisJI"
+                ], 
+            },
+            { 
+                date: "2017-02-12", 
+                musicians: "Joel Svensson g, Eirik Lund b, Victor Jones dr", 
+                videos:["https://www.youtube.com/watch?v=yTqZvPYXHV4"], 
+            },
+            { 
+                date: "2017-09-07", 
+                musicians: "Sara Möller p, Fredrik Lindborg ts, Mikael Augustsson ban, Mats Persson dr", 
+                videos:["https://www.youtube.com/watch?v=WzMfSgsPvxo"], 
+            },
+            { 
+                date: "2017-09-21", 
+                musicians: "Najponk p, Hans Backenroth b, Chris Montgomery dr", 
+                videos:["https://www.youtube.com/watch?v=xOpCwD9CNio"], 
+            },
+            { 
+                date: "2017-08-18", 
+                musicians: "Patrik Westin as, Dan Johansson tp, Fredrik Olsson g, Daniel Tilling p, Hampus Westin b, Jojo Djeridi dr", 
+                videos:["https://www.youtube.com/watch?v=B0ukWe13QMs"], 
+            },
+            { 
+                date: "2017-09-21", 
+                musicians: "Najponk p, Hans Backenroth b, Chris Montgomery dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=JVsUUCL4zUc",
+                    "https://www.youtube.com/watch?v=ZlzCjvya8yE"
+                ], 
+            },
+            { 
+                date: "2017-09", 
+                musicians: "Meja s, Felix Tani p, Tom Eddye Norden b, Andreas Kleerup dr", 
+                videos:["https://www.youtube.com/watch?v=l8fqyCjyTO4"], 
+            },
+            { 
+                date: "2017-11-15", 
+                musicians: "Alberto Pinton ts, Selma Pinton s, Mats Äleklint trb, Mattias Ståhl vib, Vilhelm Bromander b, Konrad Agnas dr", 
+                videos:["https://www.youtube.com/watch?v=UwRrYKd2gls"], 
+            },
+            { 
+                date: "2017", 
+                musicians: "Tassos Spiliotopoulos g, Örjan Hultén ts, Robert Erlandsson b, Fredrik Rundqvist dr", 
+                videos:["https://www.youtube.com/watch?v=IIPYhocIALU"], 
+            },
+            { 
+                date: "2017", 
+                musicians: "Erik Palmberg flg, Anton Dromberg p, Niklas Wennström b, Sebastian Voegler dr", 
+                videos:["https://www.youtube.com/watch?v=2RdjOt4k0eQ"], 
+            },
+            { 
+                date: "2018-03-02", 
+                musicians: "Vidya s, b, Jon Fält dr", 
+                videos:["https://www.youtube.com/watch?v=QES7LCsJls8"], 
+            },
+            { 
+                date: "2018-04", 
+                musicians: "Martin Sjöstedt p, Niklas Fernqvist b, Ronnie Gardiner dr", 
+                videos:["https://www.youtube.com/watch?v=QES7LCsJls8"], 
+            },
+            { 
+                date: "2018-07-28", 
+                musicians: "Magnus Broo tp, Fredrik Nordström ts, Torbjörn Zetterberg b, Sebastian Voegler dr", 
+                videos:["https://www.youtube.com/watch?v=vEkBtP643B8"], 
+            },
+            { 
+                date: "2018-08", 
+                musicians: "Håkan Sundin ss, Agita Rando p, Andris Grunte b, Artis Orubs dr", 
+                videos:["https://www.youtube.com/watch?v=u6rluNE_YP0"], 
+            },
+            { 
+                date: "2018-10-28", 
+                musicians: "Krister Andersson ts, Leo Lindberg p, Björn Lundén b, Jojo Djeridi dr", 
+                videos:["https://www.youtube.com/watch?v=KgenPpDW8P8"], 
+            },
+            { 
+                date: "2018-11", 
+                musicians: "Tobias Wiklund tp, Simon Toldam p, Lasse Morck b, Daniel Fredriksson dr", 
+                videos:["https://www.youtube.com/watch?v=TArmYoJhZvo"], 
+            },
+            { 
+                date: "2018", 
+                musicians: "Erik Söderlind g, Leo Lindberg org, Chris Montgomery dr", 
+                videos:["https://www.youtube.com/watch?v=utFKa_jxGxs"], 
+            },
+            { 
+                date: "2018", 
+                musicians: "Erik Palmberg tp, Anton Dromberg p, Niklas Wennström b, Sebastian Voegler dr", 
+                videos:["https://www.youtube.com/watch?v=2A5xn9lrors"], 
+            },
+            { 
+                date: "2018", 
+                musicians: "Anna Louise Andersson s, Arnold Rodriguez p, Juan Mendoza b, Hannes Sigfridsson dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=NVJ31MkWJk0",
+                    "https://www.youtube.com/watch?v=ovlLTOn7sfI"
+                ],
+            },
+            { 
+                date: "2019-02-20", 
+                musicians: "Trinity, Karl Olandersson tp, Andreas Hellkvist org, Jojo Djeridi dr", 
+                videos:["https://www.youtube.com/watch?v=6XofcdNR7J0"], 
+            },
+            { 
+                date: "2019-06-17", 
+                musicians: "Johan Leijonhufvud g, Mathias Landeus p, Johnny Åman b, Sebastian Ågren dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=bQwoeDvB5Go",
+                    "https://www.youtube.com/watch?v=fN-dR0wgzuE"
+                ], 
+            },
+            { 
+                date: "2019-09-07", 
+                musicians: "Jens Persson as, John Holmström p, Alfred Lorinius b, Kristoffer Rostedt dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=lhcQaFokPk0",
+                    "https://www.youtube.com/watch?v=b8aK1Oru1_g",
+                    "https://www.youtube.com/watch?v=z9Yo-UHmc8g"
+                ], 
+            },
+            { 
+                date: "2019-09", 
+                musicians: "Alexander Lövmark s, Carl Bagge p, Viktor Skokic b, Daniel Fredriksson dr", 
+                videos:["https://www.youtube.com/watch?v=cAG0dP4RP1s"], 
+            },
+            { 
+                date: "2019", 
+                musicians: "Caroline Mayer s, Jonathan Soucasse p, Rickard Malmsten b, Bengt Stark dr", 
+                videos:["https://www.youtube.com/watch?v=l2GJMgjmWBo"], 
+            },
+            { 
+                date: "2019", 
+                musicians: "Lisa Björänge s, Klas Toresson ts, Severi Pyysalo vib, Fabian Kallerdahl p, Pär-Ola Landin b, Jon Fält dr", 
+                videos:["https://www.youtube.com/watch?v=NSsVMbNx55I"], 
+            },
+            { 
+                date: "2020-05", 
+                musicians: "Sanna Ruohoniemi s, Britta Virves p, Lars Ekman b, Jonas Bäckman dr", 
+                videos:["https://www.youtube.com/watch?v=fsj1-QiRlk0"], 
+            },
+            { 
+                date: "2020-05-22", 
+                musicians: "Johan Leijonhufvud g, Johnny Åman b, Sebastian Ågren dr", 
+                videos:["https://www.youtube.com/watch?v=BfPr1MX2jdY"], 
+            },
+            { 
+                date: "2020-07-04", 
+                musicians: "Adam Forkelid p, Carl Mörner Ringström g, Niklas Fernqvist b, Daniel Fredriksson dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=qBzAOpjojJ4",
+                    "https://www.youtube.com/watch?v=Rj4GgZe37gg"
+                ], 
+            },
+            { 
+                date: "2020-08-02", 
+                musicians: "Dennis Egberth dr, Katt Hernandez vio, Isak Hedtjärn cl, Johan Graden p, Vilhelm Bromander b", 
+                videos:[
+                    "https://www.youtube.com/watch?v=jY4FzJ_V3Bk",
+                    "https://www.youtube.com/watch?v=T0XrJMLZXUk"
+                ], 
+            },
+            { 
+                date: "2020-11-05", 
+                musicians: "Karl Wallmyr tp, Per Wallmyr cl, Nils Berg ts, Max Agnas p, Mauritz Agnas b", 
+                videos:["https://www.youtube.com/watch?v=9db1kOnFpAs"], 
+            },
+            { 
+                date: "2020", 
+                musicians: "Per Thornberg ts, Daniel Tilling p, Hans Backenroth b, Fredrik Rundqvist dr", 
+                videos:["https://www.youtube.com/watch?v=nHqUrIzzhZc"], 
+            },
+            { 
+                date: "2021-11-12", 
+                musicians: "Rotas, Orfeas Wärdig Tsoukalas ts, John Holmström p, Linus Klevebrant b, Fredrik Hamrå dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=Q7D16k2e9Zs",
+                    "https://www.youtube.com/watch?v=byALyhjRlso"
+                ], 
+            },
+            { 
+                date: "2022-02-13", 
+                musicians: "Anna Berglund s, Anton Dromberg p", 
+                videos:[
+                    "https://www.youtube.com/watch?v=MWdzdNsWYZ4",
+                    "https://www.youtube.com/watch?v=hnbb83FzyQo"
+                ], 
+            },
+            { 
+                date: "2022-05", 
+                musicians: "Håkan Broström as, Carl Winther p, Johnny Åman b, Anders Mogensen dr", 
+                videos:["https://www.youtube.com/watch?v=28gBg5xAgME"], 
+            },
+            { 
+                date: "2022-06-05", 
+                musicians: "Ann Blom p, Paul Kovacs harm, Karl Olandersson tp, Filip Augustson b, Jesper Kviberg dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=XcmGNim2nz4",
+                    "https://www.youtube.com/watch?v=u2xR5rfAOcA"
+                ], 
+            },
+            { 
+                date: "2022-07", 
+                musicians: "Hampus Hyppe, Richard Wedberg, Victor Palm, Simon Hjälm dr", 
+                videos:["https://www.youtube.com/watch?v=yYJlmyNLcqQ"], 
+            },
+            { 
+                date: "2022-08-28", 
+                musicians: "Alicia Lindberg s, Axel Mårdsjö as, Elias Larsson p, Tomas Sjödell b, Mattias Nyman dr", 
+                videos:["https://www.youtube.com/watch?v=7wNYQGHZ00g"], 
+            },
+            { 
+                date: "2022-10-21", 
+                musicians: "Elin Forkelid ts, Mattias Ståhl vib, David Stackenäs g, Vilhelm Bromander b, Jon Fält dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=5TnY1MV6LLw",
+                    "https://www.youtube.com/watch?v=Jdbw4IWQyIU",
+                    "https://www.youtube.com/watch?v=yn_l8JYfQpE"
+                ], 
+            },
+            { 
+                date: "2022-06-09", 
+                musicians: "Emmalisa Hallander s, Peter Asplund tp, Jacob Christoffersen p, Christian Spering b, Paul Svanberg dr", 
+                videos:["https://www.youtube.com/watch?v=O1NbqpflogY"], 
+            },
+            { 
+                date: "2022", 
+                musicians: "Hayati Kafe s, Monica Dominique p, Hans Backenroth b, Mats Larsson g", 
+                videos:["https://www.youtube.com/watch?v=hzG1ZmWqphQ"], 
+            },
+            { 
+                date: "2022", 
+                musicians: "Vidya p, Johan Graden p, Vilhelm Bromander b, Jon Fält dr", 
+                videos:["https://www.youtube.com/watch?v=Uu6mmh5X_hA"], 
+            },
+            { 
+                date: "2022", 
+                musicians: "Johan Grim g, Jens Nilsson ts, Carolina Setubal b, Toumas Ojala dr", 
+                videos:["https://www.youtube.com/watch?v=zR3OPw6ick4"], 
+            },
+            { 
+                date: "2023-03-19", 
+                musicians: "Peter Knudsen p, Jenny Kristoffersson b, Daniel Olsson dr",
+                videos:["https://www.youtube.com/watch?v=EG_ybLH_x4E"], 
+            },
+            { 
+                date: "2023-03-28", 
+                musicians: "Coco Chatru, Charlie Malmberg, Linus Kåse? m.f.", 
+                videos:["https://www.youtube.com/watch?v=Ef4YTPnWE6M"], 
+            },
+            { 
+                date: "08-2023", 
+                musicians: "Hannes Junestav trb, Emmalisa Hallander s, Sebastian Mattebo as, Britta Virves p, Uno Dvärby b, Henrik Jäderberg dr", 
+                videos:["https://www.youtube.com/watch?v=iPUvPjde9Ac"], 
+            },
+            { 
+                date: "2023", 
+                musicians: "Daniel K Johansson trb, Fredrik Olsson g, Robert Erlandsson b, Mattias Puttonen dr", 
+                videos:["https://www.youtube.com/watch?v=E7lAx68aoWc"], 
+            },
+            { 
+                date: "2023", 
+                musicians: "Håkan Broström as, Filip Ekestubbe p, Jon Henriksson b, Sebastian Ågren dr", 
+                videos:["https://www.youtube.com/watch?v=LXbQEgD5Mdo"], 
+            },
+            { 
+                date: "2024-03-17", 
+                musicians: "Tassos Spiliotopoulus g, m.f.", 
+                videos:["https://www.youtube.com/watch?v=VYMqlKcbWzc"], 
+            },
+            { 
+                date: "2024-05-03", 
+                musicians: "Håkan Broström as, Britta Virves p, Hugo Löf b, Jonas Bäckman dr", 
+                videos:["https://www.youtube.com/watch?v=MG5M5e16otk"], 
+            },
+            { 
+                date: "2024-06-14", 
+                musicians: "Irma Neumuller s, Filip Ekestubbe p, Bo Nygårds g, Simon Petersson b, Johan Löfcrantz Ramsay dr", 
+                videos:["https://www.youtube.com/watch?v=T01LgHSQW4Y"], 
+            },
+            { 
+                date: "2024-07", 
+                musicians: "Tomas Janzon g, Rubem Farias b, Johan Löfcrantz Ramsay dr", 
+                videos:["https://www.youtube.com/watch?v=RzR1DzrrdP8"], 
+            },
+            { 
+                date: "2024-07", 
+                musicians: "Alicia Lindberg s, Ebba Dankel p, Ingrid Schyborger b, Benjamnin Andersson dr", 
+                videos:["https://www.youtube.com/watch?v=TDQqPs6GYWk"], 
+            },
+            { 
+                date: "2024-10-12", 
+                musicians: "Irma Neumuller s, Bo Nygårds g, Thiery Marazanye p, Albin Halvordsson b, Chris Montgomery dr", 
+                videos:["https://www.youtube.com/watch?v=kIUvJyQipdE"], 
+            },
+            { 
+                date: "2024-12", 
+                musicians: "Erik Söderlind g, Mattias Lindberg p, Jan Adefelt b, dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=zmGyStDbtyo",
+                    "https://www.youtube.com/watch?v=lZhmv_aPuuM"
+                ], 
+            },
+            { 
+                date: "2024-12-27", 
+                musicians: "Stina Agustsdottir s, Tina Ahlin harm, Per Nilsson g, Henrik Linder b, Morgan Ågren dr", 
+                videos:["https://www.youtube.com/watch?v=YSkPb8q4UVU"], 
+            },
+            { 
+                date: "2024", 
+                musicians: "Johan Grim, Toumas Ojala, Rickard Malmsten, Jens Nilsson", 
+                videos:["https://www.youtube.com/watch?v=jn6nV0bHsR0"], 
+            },
+            { 
+                date: "2025-09-06", 
+                musicians: "Felix Tani p, Daniel Franck b, Marc Michel dr", 
+                videos:["https://www.youtube.com/watch?v=oGkCEF4GQWk"], 
+            },
+            { 
+                date: "2025-09", 
+                musicians: "Stina Agustsdottir s, Andreas Hourdakis g, Henrik Linder b, Morgan Ågren dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=SEBDZiis8qY",
+                    "https://www.youtube.com/watch?v=AK6FtNHk0_o",
+                    "https://www.youtube.com/watch?v=aoP4uHqhmOc"
+                ], 
+            },
+            { 
+                date: "2025", 
+                musicians: "Ronnings Jazzmaskin, Martin Myhre Olsen ss, Petter Kraft ts, Egil Kalman b, Truls Ronning dr", 
+                videos:["https://www.youtube.com/watch?v=H0EUSaPe9e4"], 
+            },
+            { 
+                date: "2025", 
+                musicians: "Håkan Broström as, Malte Boqvist p, Jonathan Jessen b, Victor Nordmark dr", 
+                videos:["https://www.youtube.com/watch?v=f3HzzSoh9jg"], 
+            },
+            { 
+                date: "2025", 
+                musicians: "Brööl!, Roger Nordling ts, Karl Sjölin p, Johan Tengholm b, Oscar Johansson Werre dr", 
+                videos:[
+                    "https://www.youtube.com/watch?v=Ma5WPQIIglU",
+                    "https://www.youtube.com/watch?v=_2eyprkhOek"
+                ], 
+            },
+        ];
+
+        function displayConcerts(data, filterMusician = null) {
+            const table = document.getElementById('concertTable');
+            const backBtn = document.getElementById('backBtn');
+            const filterInfo = document.getElementById('filterInfo');
+            while (table.rows.length > 1) {
+                table.deleteRow(1);
+            }
+
+            if (filterMusician) {
+                backBtn.style.display = 'block';
+                filterInfo.textContent = `Showing ${data.length} concert(s) with ${filterMusician}`;
+            } else {
+                backBtn.style.display = 'none';
+                filterInfo.textContent = '';
+            }
+
+            data.forEach(concert => {
+                const row = table.insertRow();
+                row.insertCell(0).textContent = concert.date;
+                
+                const musicianCell = row.insertCell(1);
+                
+                const musicianList = concert.musicians.split(',').map(m => m.trim());
+                
+                musicianList.forEach((musician, index) => {
+                    const link = document.createElement('a');
+                    link.href = '#';
+                    link.textContent = musician;
+                    link.onclick = (e) => {
+                        e.preventDefault();
+                        filterByMusician(musician);
+                    };
+                    musicianCell.appendChild(link);
+                    
+                    if (index < musicianList.length - 1) {
+                        musicianCell.appendChild(document.createTextNode(', '));
+                    }
+                });
+                const videoCell = row.insertCell(2);
+                if (concert.videos && concert.videos.length > 0) {
+                    concert.videos.forEach((url, index) => {
+                        const videoLink = document.createElement('a');
+                        videoLink.href = url;
+                        videoLink.target = '_blank';
+                        videoLink.textContent = `Video ${index + 1}`;
+                        videoCell.appendChild(videoLink);
+                        
+                        if (index < concert.videos.length - 1) {
+                            videoCell.appendChild(document.createElement('br'));
+                        }
+                    });
+                } else {
+                    videoCell.textContent = 'No videos';
+                }
+            });
+        }
+
+        function filterByMusician(musician) {
+            const filtered = concerts.filter(c => c.musicians.includes(musician));
+            displayConcerts(filtered, musician);
+        }
+
+        function showAllConcerts() {
+            displayConcerts(concerts);
+        }
+
+        displayConcerts(concerts);
+    </script>
+</body>
+</html>
